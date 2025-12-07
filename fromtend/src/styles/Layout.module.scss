@@ -1,0 +1,15 @@
+.layout {
+  min-height: 100vh;
+  background-color: #f9fafb; // bg-gray-50
+}
+
+.main {
+  padding-top: 5rem; // pt-20
+  @media (min-width: 1024px) {
+    padding-left: 16rem; // lg:pl-64
+  }
+}
+
+.content {
+  padding: 1.5rem; // p-6
+}

@@ -1,0 +1,82 @@
+.navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb; // border-gray-200
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 30;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem; // py-3 px-4
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; // gap-3
+}
+
+.menuButton {
+  padding: 0.5rem;
+  border-radius: 0.5rem; // rounded-lg
+  &:hover {
+    background-color: #f3f4f6; // hover:bg-gray-100
+    transition: background-color 0.2s;
+  }
+}
+
+.title {
+  font-size: 1.25rem; // text-xl
+  font-weight: 700;
+  color: #4f46e5; // text-indigo-600
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 1rem; // gap-4
+}
+
+.userInfo {
+  display: none;
+  text-align: right;
+  @media (min-width: 640px) {
+    display: block; // sm:block
+  }
+}
+
+.userName {
+  font-size: 0.875rem; // text-sm
+  font-weight: 600;
+  color: #111827; // text-gray-900
+}
+
+.userRole {
+  font-size: 0.75rem; // text-xs
+  color: #6b7280; // text-gray-500
+  text-transform: capitalize;
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  color: #374151; // text-gray-700
+  &:hover {
+    background-color: #f3f4f6;
+    transition: background-color 0.2s;
+  }
+}
+
+.logoutText {
+  display: none;
+  @media (min-width: 640px) {
+    display: inline;
+  }
+}

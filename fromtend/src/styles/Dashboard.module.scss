@@ -1,0 +1,151 @@
+.dashboard {
+  .title {
+    font-size: 1.875rem; // 3xl
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 1.5rem;
+  }
+
+  .statsGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+
+    @media(min-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media(min-width: 1024px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .statCard {
+    background-color: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    padding: 1.5rem;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s;
+    &:hover {
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+  }
+
+  .statIcon {
+    display: inline-flex;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    svg {
+      color: inherit;
+    }
+  }
+
+  .blue { background-color: #bfdbfe; color: #3b82f6; }
+  .green { background-color: #bbf7d0; color: #10b981; }
+  .yellow { background-color: #fef9c3; color: #facc15; }
+  .indigo { background-color: #e0e7ff; color: #6366f1; }
+
+  .statLabel {
+    color: #4b5563;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+
+  .statValue {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .bottomGrid {
+    display: grid;
+    gap: 1.5rem;
+
+    @media(min-width: 1024px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .welcomeCard, .activityCard {
+    background-color: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    padding: 1.5rem;
+    border: 1px solid #e5e7eb;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 1rem;
+  }
+
+  .text {
+    color: #4b5563;
+    margin-bottom: 1rem;
+  }
+
+  .buttonGroup {
+    display: flex;
+    gap: 0.5rem;
+
+    .primaryBtn {
+      padding: 0.5rem 1rem;
+      background-color: #4f46e5;
+      color: #fff;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      &:hover {
+        background-color: #4338ca;
+      }
+    }
+
+    .secondaryBtn {
+      padding: 0.5rem 1rem;
+      background-color: #f3f4f6;
+      color: #374151;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      &:hover {
+        background-color: #e5e7eb;
+      }
+    }
+  }
+
+  .activityList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .activityItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f3f4f6;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .activityAction {
+      font-size: 0.875rem;
+      color: #374151;
+    }
+
+    .activityTime {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+  }
+}

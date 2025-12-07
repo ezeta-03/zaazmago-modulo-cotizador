@@ -1,0 +1,89 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+  @media (min-width: 1024px) {
+    display: none; // lg:hidden
+  }
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 16rem; // 64
+  height: 100vh;
+  padding-top: 5rem; // pt-20
+  background-color: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  @media (min-width: 1024px) {
+    transform: translateX(0);
+  }
+
+  &.open {
+    transform: translateX(0);
+  }
+}
+
+.inner {
+  height: 100%;
+  padding: 0 0.75rem 1rem;
+  overflow-y: auto;
+  position: relative;
+}
+
+.closeButton {
+  display: block;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  &:hover {
+    background-color: #f3f4f6;
+    transition: background-color 0.2s;
+  }
+  @media (min-width: 1024px) {
+    display: none; // lg:hidden
+  }
+}
+
+.menuList {
+  margin-top: 1rem; // mt-4
+  list-style: none;
+  padding: 0;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  color: #374151; // text-gray-700
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #f3f4f6; // hover:bg-gray-100
+  }
+}
+
+.active {
+  background-color: #eef2ff; // bg-indigo-50
+  color: #4f46e5; // text-indigo-600
+}
+
+.label {
+  margin-left: 0.75rem;
+}
