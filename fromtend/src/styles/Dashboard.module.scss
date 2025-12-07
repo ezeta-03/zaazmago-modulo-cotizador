@@ -1,151 +1,323 @@
-.dashboard {
-  .title {
-    font-size: 1.875rem; // 3xl
-    font-weight: 700;
-    color: #111827;
-    margin-bottom: 1.5rem;
-  }
+/* ===========================================================
+   THEME VARIABLES
+   =========================================================== */
 
-  .statsGrid {
-    display: grid;
+:root {
+  --bg: #f5f6f8;
+  --card-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+
+  --success: #10b981;
+  --info: #3b82f6;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --radius: 12px;
+  --shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* DARK THEME */
+[data-theme='dark'] {
+  --bg: #0d1117;
+  --card-bg: #161b22;
+  --text: #e4e7eb;
+  --text-light: #9ca3af;
+  --border: #2d333b;
+
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+
+  --shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* ===========================================================
+   GENERAL LAYOUT
+   =========================================================== */
+
+.dashboardPage {
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* HEADER */
+.dashboardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.pageTitle {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.pageSubtitle {
+  color: var(--text-light);
+}
+
+/* BUTTONS */
+
+.btnPrimary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+
+  &:hover {
+    background: var(--primary-hover);
+  }
+}
+
+.btnGhost {
+  background: transparent;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--primary);
+  }
+}
+
+/* ===========================================================
+   STATS GRID
+   =========================================================== */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.statCard {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 12px;
+  border: 1px solid var(--border);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.statIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statCard_blue .statIcon {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.statCard_green .statIcon {
+  background: #d1fae5;
+  color: #065f46;
+}
+.statCard_yellow .statIcon {
+  background: #fef3c7;
+  color: #92400e;
+}
+.statCard_indigo .statIcon {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.statLabel {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.statValue {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.statChange {
+  font-size: 13px;
+  color: var(--primary);
+}
+
+/* ===========================================================
+   MAIN GRID
+   =========================================================== */
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr;
+  gap: 20px;
+
+  @media (max-width: 1024px) {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-
-    @media(min-width: 768px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    @media(min-width: 1024px) {
-      grid-template-columns: repeat(4, 1fr);
-    }
   }
+}
 
-  .statCard {
-    background-color: #fff;
-    border-radius: 1rem;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    padding: 1.5rem;
-    border: 1px solid #e5e7eb;
-    transition: all 0.2s;
-    &:hover {
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    }
+/* ===========================================================
+   CARDS
+   =========================================================== */
+
+.card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cardTitle {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ===========================================================
+   QUICK ACTIONS
+   =========================================================== */
+
+.quickActions {
+  display: grid;
+  gap: 12px;
+}
+
+.quickActionBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: var(--card-bg);
   }
+}
 
-  .statIcon {
-    display: inline-flex;
-    padding: 0.75rem;
-    border-radius: 0.5rem;
-    margin-bottom: 1rem;
-    svg {
-      color: inherit;
-    }
-  }
+.quickActionIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-  .blue { background-color: #bfdbfe; color: #3b82f6; }
-  .green { background-color: #bbf7d0; color: #10b981; }
-  .yellow { background-color: #fef9c3; color: #facc15; }
-  .indigo { background-color: #e0e7ff; color: #6366f1; }
+.primary {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+.info {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.success {
+  background: #d1fae5;
+  color: #065f46;
+}
 
-  .statLabel {
-    color: #4b5563;
-    font-size: 0.875rem;
-    font-weight: 500;
-    margin-bottom: 0.25rem;
-  }
+/* ===========================================================
+   RECENT ITEMS
+   =========================================================== */
 
-  .statValue {
-    font-size: 1.875rem;
-    font-weight: 700;
-    color: #111827;
-  }
+.recentList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 
-  .bottomGrid {
-    display: grid;
-    gap: 1.5rem;
+.recentItem {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
 
-    @media(min-width: 1024px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
+.recentItemMain {
+  display: flex;
+  justify-content: space-between;
+}
 
-  .welcomeCard, .activityCard {
-    background-color: #fff;
-    border-radius: 1rem;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    padding: 1.5rem;
-    border: 1px solid #e5e7eb;
-  }
+.recentItemTitle {
+  font-size: 16px;
+  font-weight: 600;
+}
 
-  .subtitle {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #111827;
-    margin-bottom: 1rem;
-  }
+.recentItemSubtitle {
+  font-size: 14px;
+  color: var(--text-light);
+}
 
-  .text {
-    color: #4b5563;
-    margin-bottom: 1rem;
-  }
+.recentItemMeta {
+  font-size: 13px;
+  color: var(--text-light);
+}
 
-  .buttonGroup {
-    display: flex;
-    gap: 0.5rem;
+.recentItemAmount {
+  font-weight: 700;
+}
 
-    .primaryBtn {
-      padding: 0.5rem 1rem;
-      background-color: #4f46e5;
-      color: #fff;
-      border-radius: 0.5rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      &:hover {
-        background-color: #4338ca;
-      }
-    }
+/* =====================================
+   BADGES
+   ===================================== */
 
-    .secondaryBtn {
-      padding: 0.5rem 1rem;
-      background-color: #f3f4f6;
-      color: #374151;
-      border-radius: 0.5rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-      &:hover {
-        background-color: #e5e7eb;
-      }
-    }
-  }
+.badgeSuccess {
+  background: #d1fae5;
+  color: #065f46;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 8px;
+  text-transform: capitalize;
+}
 
-  .activityList {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
+.badgeInfo {
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 8px;
+  text-transform: capitalize;
+}
 
-  .activityItem {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.5rem 0;
-    border-bottom: 1px solid #f3f4f6;
+.badgeDefault {
+  background: #e5e7eb;
+  color: #374151;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 8px;
+  text-transform: capitalize;
+}
 
-    &:last-child {
-      border-bottom: none;
-    }
-
-    .activityAction {
-      font-size: 0.875rem;
-      color: #374151;
-    }
-
-    .activityTime {
-      font-size: 0.75rem;
-      color: #6b7280;
-    }
-  }
+.badgeDanger {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 8px;
+  text-transform: capitalize;
 }

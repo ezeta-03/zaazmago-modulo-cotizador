@@ -8,24 +8,29 @@ export const Navbar = ({ onMenuClick, onLogout }) => {
 
   return (
     <nav className={styles.navbar}>
-      <div className={styles.container}>
-        <div className={styles.left}>
-          <button onClick={onMenuClick} className={styles.menuButton}>
-            <Menu size={24} />
+      <div className={styles.navbarContent}>
+
+        {/* Left */}
+        <div className={styles.navbarLeft}>
+          <button className={styles.menuToggle} onClick={onMenuClick}>
+            <Menu size={22} />
           </button>
-          <h1 className={styles.title}>Sistema de Cotización</h1>
+          <h1 className={styles.navbarTitle}>Sistema de Cotización</h1>
         </div>
 
-        <div className={styles.right}>
+        {/* Right */}
+        <div className={styles.navbarRight}>
           <div className={styles.userInfo}>
             <p className={styles.userName}>{user?.nombre}</p>
             <p className={styles.userRole}>{user?.rol}</p>
           </div>
-          <button onClick={onLogout} className={styles.logoutButton}>
+
+          <button className={styles.logoutBtn} onClick={onLogout}>
             <LogOut size={18} />
-            <span className={styles.logoutText}>Salir</span>
+            <span>Salir</span>
           </button>
         </div>
+
       </div>
     </nav>
   );

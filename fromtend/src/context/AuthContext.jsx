@@ -9,7 +9,12 @@ export const AuthProvider = ({ children }) => {
   });
 
   const login = async (email, password) => {
-    const mockUser = { id: 1, nombre: 'Usuario Demo', email, rol: 'admin' };
+    const mockUser = {
+      id: 1,
+      nombre: 'Usuario Demo',
+      email: email,
+      rol: 'admin'
+    };
     localStorage.setItem('user', JSON.stringify(mockUser));
     localStorage.setItem('token', 'mock-token-123');
     setUser(mockUser);

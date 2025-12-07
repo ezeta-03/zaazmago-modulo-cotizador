@@ -1,15 +1,120 @@
 .layout {
-  min-height: 100vh;
-  background-color: #f9fafb; // bg-gray-50
+  display: flex;
+  height: 100vh;
+  background: #f5f6fa;
 }
 
-.main {
-  padding-top: 5rem; // pt-20
-  @media (min-width: 1024px) {
-    padding-left: 16rem; // lg:pl-64
+/* -------------------------- */
+/* NAVBAR                     */
+/* -------------------------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e2e2;
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+  padding: 0 20px;
+
+  .navbar-content {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .menu-toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
   }
 }
 
-.content {
-  padding: 1.5rem; // p-6
+
+/* -------------------------- */
+/* SIDEBAR                    */
+/* -------------------------- */
+
+$sidebar-width: 250px;
+
+.sidebar {
+  position: fixed;
+  top: 60px; /* debajo del navbar */
+  left: 0;
+  width: $sidebar-width;
+  height: calc(100vh - 60px);
+  background: #ffffff;
+  border-right: 1px solid #e2e2e2;
+  padding: 20px 0;
+  transform: translateX(0);
+  transition: transform 0.25s ease;
+  z-index: 900;
+
+  .sidebar-menu {
+    padding: 0;
+    list-style: none;
+
+    .sidebar-item {
+      width: 100%;
+      padding: 12px 20px;
+      background: none;
+      border: none;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 15px;
+      color: #333;
+
+      &:hover {
+        background: #f2f2f2;
+      }
+    }
+
+    .sidebar-item-active {
+      background: #e7f1ff;
+      color: #0366d6;
+      font-weight: 600;
+    }
+  }
+}
+
+/* --- MODO MOBILE (sidebar deslizable) --- */
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+    position: fixed;
+    z-index: 1100;
+  }
+
+  .sidebar-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1000;
+  }
+}
+
+
+/* -------------------------- */
+/* MAIN CONTENT               */
+/* -------------------------- */
+.main-content {
+  flex: 1;
+  margin-top: 60px;
+  padding: 20px;
+  margin-left: $sidebar-width;
+  transition: margin-left 0.25s ease;
+
+  @media (max-width: 900px) {
+    margin-left: 0; /* Sidebar se oculta */
+  }
 }

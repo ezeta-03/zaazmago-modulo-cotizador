@@ -1,17 +1,28 @@
-import { useState } from 'react';
+// MainLayout.jsx
+import React, { useState } from 'react';
 import { Navbar } from './Navbar';
 import { Sidebar } from './Sidebar';
-import styles from '../../styles/Layout.module.scss';
+import '../../styles/Layout.module.scss'
 
-export const Layout = ({ children }) => {
+export const MainLayout = ({ children, onLogout, currentView, onNavigate }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className={styles.layout}>
-      <Navbar onMenuClick={() => setSidebarOpen(true)} />
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      <main className={styles.main}>
-        <div className={styles.content}>{children}</div>
+    <div className="layout">
+      <Navbar 
+        onMenuClick={() => setSidebarOpen(true)}
+        onLogout={onLogout}
+      />
+
+      <Sidebar 
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        currentView={currentView}
+        onNavigate={onNavigate}
+      />
+      
+      <main className="main-content">
+        {children}
       </main>
     </div>
   );
